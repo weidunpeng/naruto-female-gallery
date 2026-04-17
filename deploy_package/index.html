@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火影忍者女性角色图库 | weidunpeng</title>
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffd93d;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .url-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 1px solid var(--primary);
+            text-align: center;
+        }
+        
+        .url-box code {
+            color: var(--accent);
+            font-size: 1.1rem;
+            word-break: break-all;
+            display: block;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-color: var(--primary);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-img::after {
+            content: attr(data-char);
+            position: absolute;
+            font-size: 5rem;
+            opacity: 0.2;
+            font-weight: bold;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .card-desc {
+            color: #c0c0e0;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .instructions h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0c0;
+        }
+        
+        .qr-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .qr-placeholder {
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px;
+            position: relative;
+        }
+        
+        .qr-placeholder::before {
+            content: "QR Code";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: black;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍥 火影忍者女性角色图库</h1>
+            <p class="tagline">专属部署版 · GitHub Pages · 永久访问</p>
+            
+            <div class="url-box">
+                <p>📎 <strong>你的专属网站URL：</strong></p>
+                <code id="currentUrl">https://weidunpeng.github.io/naruto-female-gallery/</code>
+                <button class="copy-btn" onclick="copyUrl()">📋 复制链接</button>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: var(--secondary);">
+                    部署完成后即可访问此链接
+                </p>
+            </div>
+        </header>
+        
+        <section class="gallery" id="gallery">
+            <!-- 角色卡片将通过JavaScript动态生成 -->
+        </section>
+        
+        <section class="instructions">
+            <h2>🚀 专属部署指南</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>创建GitHub仓库</h3>
+                    <p>仓库名：naruto-female-gallery</p>
+                    <p>用户名：weidunpeng</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>上传本文件</h3>
+                    <p>文件名必须为：index.html</p>
+                    <p>上传到仓库根目录</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>启用GitHub Pages</h3>
+                    <p>设置 → Pages → 启用</p>
+                    <p>等待1分钟部署</p>
+                </div>
+            </div>
+        </section>
+        
+        <div class="qr-section">
+            <h3>📱 手机扫码访问</h3>
+            <p>部署完成后可用手机扫描访问</p>
+            <div class="qr-placeholder"></div>
+            <p><small>提示：部署后在此显示真实二维码</small></p>
+        </div>
+        
+        <footer>
+            <p>© 2026 火影忍者女性角色图库 | 专属部署版</p>
+            <p>GitHub用户：weidunpeng | Naruto © Masashi Kishimoto</p>
+            <p>🕒 部署时间: 2026-04-17 11:01 GMT+8</p>
+            <p style="margin-top: 20px; color: var(--accent);">
+                ✅ 文件已重命名为：index.html
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // 火影忍者女性角色数据
+        const characters = [
+            {
+                id: 1,
+                name: "春野樱",
+                japanese: "Haruno Sakura",
+                initial: "S",
+                color: "#ff6b6b",
+                description: "第七班医疗忍者，五代火影纲手的弟子，拥有出色的医疗忍术和怪力。",
+                tags: ["医疗忍者", "第七班", "纲手弟子", "怪力"]
+            },
+            {
+                id: 2,
+                name: "日向雏田",
+                japanese: "Hyūga Hinata",
+                initial: "H",
+                color: "#4ecdc4",
+                description: "日向一族宗家大小姐，性格温柔坚强，后成为漩涡鸣人的妻子。",
+                tags: ["日向一族", "温柔", "坚强", "鸣人妻子"]
+            },
+            {
+                id: 3,
+                name: "纲手",
+                japanese: "Tsunade",
+                initial: "T",
+                color: "#ffd93d",
+                description: "传说中的三忍之一，第五代火影，拥有强大的医疗忍术和百豪之术。",
+                tags: ["五代火影", "三忍", "医疗", "百豪之术"]
+            },
+            {
+                id: 4,
+                name: "照美冥",
+                japanese: "Mei Terumi",
+                initial: "M",
+                color: "#6c5ce7",
+                description: "第五代水影，拥有熔遁和沸遁两种血继限界，性格成熟开朗。",
+                tags: ["五代水影", "血继限界", "熔遁", "沸遁"]
+            },
+            {
+                id: 5,
+                name: "手鞠",
+                japanese: "Temari",
+                initial: "T",
+                color: "#00b894",
+                description: "砂隐村忍者，擅长使用风遁和巨扇，后成为奈良鹿丸的妻子。",
+                tags: ["砂隐村", "风遁", "巨扇", "鹿丸妻子"]
+            },
+            {
+                id: 6,
+                name: "天天",
+                japanese: "Tenten",
+                initial: "T",
+                color: "#e17055",
+                description: "第三班成员，擅长使用各种忍具，梦想成为像纲手一样强大的女忍者。",
+                tags: ["第三班", "忍具专家", "中国风", "努力家"]
+            },
+            {
+                id: 7,
+                name: "山中井野",
+                japanese: "Yamanaka Ino",
+                initial: "I",
+                color: "#0984e3",
+                description: "第十班成员，山中一族，擅长心转身之术，后经营花店。",
+                tags: ["第十班", "山中一族", "心转身", "花店"]
+            },
+            {
+                id: 8,
+                name: "香燐",
+                japanese: "Karin",
+                initial: "K",
+                color: "#d63031",
+                description: "漩涡一族后裔，拥有强大的查克拉感知能力和医疗忍术。",
+                tags: ["漩涡一族", "感知", "医疗", "眼镜娘"]
+            },
+            {
+                id: 9,
+                name: "小南",
+                japanese: "Konan",
+                initial: "K",
+                color: "#00cec9",
+                description: "晓组织成员，擅长纸遁，被称为'天使'，性格冷静沉着。",
+                tags: ["晓组织", "纸遁", "天使", "冷静"]
+            },
+            {
+                id: 10,
+                name: "御手洗红豆",
+                japanese: "Mitarashi Anko",
+                initial: "A",
+                color: "#a29bfe",
+                description: "木叶特别上忍，大蛇丸的前弟子，性格豪爽，喜欢丸子。",
+                tags: ["特别上忍", "大蛇丸弟子", "豪爽", "丸子"]
+            }
+        ];
+        
+        // 渲染角色卡片
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+            
+            characters.forEach(character => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img" data-char="${character.initial}" style="background: linear-gradient(45deg, ${character.color}80, ${character.color});">
+                        ${character.name}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${character.name}</h3>
+                        <p class="card-subtitle">${character.japanese}</p>
+                        <p class="card-desc">${character.description}</p>
+                        <div class="card-tags">
+                            ${character.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+        
+        // 显示专属URL
+        function showUrl() {
+            const urlElement = document.getElementById('currentUrl');
+            const githubUrl = "https://weidunpeng.github.io/naruto-female-gallery/";
+            urlElement.textContent = githubUrl;
+            urlElement.title = "点击复制你的专属网站链接";
+        }
+        
+        // 复制URL到剪贴板
+        function copyUrl() {
+            const githubUrl = "https://weidunpeng.github.io/naruto-female-gallery/";
+            
+            navigator.clipboard.writeText(githubUrl).then(() => {
+                alert('✅ 专属链接已复制到剪贴板！\n\n' + githubUrl + '\n\n请先完成GitHub部署步骤：\n1. 创建仓库：naruto-female-gallery\n2. 上传此index.html文件\n3. 启用GitHub Pages');
+            }).catch(err => {
+                alert('❌ 复制失败，请手动复制：\n' + githubUrl);
+            });
+        }
+        
+        // 显示部署状态
+        function checkDeployment() {
+            const now = new Date();
+            const deployTime = "2026-04-17 11:01 GMT+8";
+            console.log('🚀 火影忍者女性角色图库 - 专属部署版');
+            console.log('👤 GitHub用户：weidunpeng');
+            console.log('🔗 网站URL：https://weidunpeng.github.io/naruto-female-gallery/');
+            console.log('⏰ 部署时间：' + deployTime);
+            console.log('📁 文件：index.html（已重命名完成）');
+        }
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGallery();
+            showUrl();
+            checkDeployment();
+            
+            // 添加键盘快捷键
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'c') {
+                    copyUrl();
+                }
+            });
+            
+            // 添加部署完成提示
+            setTimeout(() => {
+                const footer = document.querySelector('footer');
+                const deployMsg = document.createElement('p');
+                deployMsg.innerHTML = '🎯 <strong>下一步：</strong>将此文件上传到GitHub仓库';
+                deployMsg.style.color = 'var(--accent)';
+                deployMsg.style.marginTop = '10px';
+                footer.appendChild(deployMsg);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
